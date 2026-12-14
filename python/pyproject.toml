@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kplate"
+version = "0.1.0"
+description = "South Korean vehicle licence plate parser/validator and OCR post-processor for LPR pipelines"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "AtomSpace" }]
+requires-python = ">=3.9"
+keywords = ["korea", "license plate", "lpr", "anpr", "ocr", "번호판", "차량번호"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Natural Language :: Korean",
+]
+
+[project.urls]
+Homepage = "https://github.com/atomspace-ai/kplate"
+Issues = "https://github.com/atomspace-ai/kplate/issues"
+
+[project.scripts]
+kplate = "kplate.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

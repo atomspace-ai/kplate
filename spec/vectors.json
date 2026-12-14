@@ -1,0 +1,49 @@
+{
+  "_comment": "Shared test vectors for every kplate implementation (Python, C#). Each implementation must pass all of them.",
+  "valid": [
+    {"input": "12가3456", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"},
+    {"input": "123가4567", "text": "123가4567", "format": "standard", "region": null, "type_code": "123", "usage_char": "가", "serial": "4567", "vehicle_class": "passenger", "usage": "private"},
+    {"input": "  123 가 4567 ", "text": "123가4567", "format": "standard", "region": null, "type_code": "123", "usage_char": "가", "serial": "4567", "vehicle_class": "passenger", "usage": "private"},
+    {"input": "01주0001", "text": "01주0001", "format": "standard", "region": null, "type_code": "01", "usage_char": "주", "serial": "0001", "vehicle_class": "passenger", "usage": "private"},
+    {"input": "75허5678", "text": "75허5678", "format": "standard", "region": null, "type_code": "75", "usage_char": "허", "serial": "5678", "vehicle_class": "van", "usage": "rental"},
+    {"input": "245하1234", "text": "245하1234", "format": "standard", "region": null, "type_code": "245", "usage_char": "하", "serial": "1234", "vehicle_class": "passenger", "usage": "rental"},
+    {"input": "701고1234", "text": "701고1234", "format": "standard", "region": null, "type_code": "701", "usage_char": "고", "serial": "1234", "vehicle_class": "van", "usage": "private"},
+    {"input": "850보1234", "text": "850보1234", "format": "standard", "region": null, "type_code": "850", "usage_char": "보", "serial": "1234", "vehicle_class": "truck", "usage": "private"},
+    {"input": "985도1234", "text": "985도1234", "format": "standard", "region": null, "type_code": "985", "usage_char": "도", "serial": "1234", "vehicle_class": "special", "usage": "private"},
+    {"input": "998구1234", "text": "998구1234", "format": "standard", "region": null, "type_code": "998", "usage_char": "구", "serial": "1234", "vehicle_class": "emergency", "usage": "private"},
+    {"input": "99러1234", "text": "99러1234", "format": "standard", "region": null, "type_code": "99", "usage_char": "러", "serial": "1234", "vehicle_class": "special", "usage": "private"},
+    {"input": "서울32바1234", "text": "서울32바1234", "format": "regional", "region": "서울", "type_code": "32", "usage_char": "바", "serial": "1234", "vehicle_class": "passenger", "usage": "commercial"},
+    {"input": "경기 70 아 1234", "text": "경기70아1234", "format": "regional", "region": "경기", "type_code": "70", "usage_char": "아", "serial": "1234", "vehicle_class": "van", "usage": "commercial"},
+    {"input": "부산90배1234", "text": "부산90배1234", "format": "regional", "region": "부산", "type_code": "90", "usage_char": "배", "serial": "1234", "vehicle_class": "truck", "usage": "delivery"},
+    {"input": "세종85자0101", "text": "세종85자0101", "format": "regional", "region": "세종", "type_code": "85", "usage_char": "자", "serial": "0101", "vehicle_class": "truck", "usage": "commercial"},
+    {"input": "서울12가3456", "text": "서울12가3456", "format": "regional", "region": "서울", "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private", "warnings": ["legacy_regional_private"]},
+    {"input": "32바1234", "text": "32바1234", "format": "standard", "region": null, "type_code": "32", "usage_char": "바", "serial": "1234", "vehicle_class": "passenger", "usage": "commercial", "warnings": ["missing_region"]},
+    {"input": "외교 012-034", "text": "외교012-034", "format": "diplomatic", "region": null, "type_code": "012", "usage_char": "외교", "serial": "034", "vehicle_class": null, "usage": "diplomatic"},
+    {"input": "준외123456", "text": "준외123-456", "format": "diplomatic", "region": null, "type_code": "123", "usage_char": "준외", "serial": "456", "vehicle_class": null, "usage": "diplomatic"},
+    {"input": "１２가３４５６", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"},
+    {"_note": "decomposed Hangul (NFD) input", "input": "12\u1100\u11613456", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"}
+  ],
+  "invalid": [
+    {"input": "", "reason": "empty"},
+    {"input": "12가345", "reason": "serial_must_be_4_digits"},
+    {"input": "1가3456", "reason": "bad_type_code"},
+    {"input": "00가1234", "reason": "bad_type_code"},
+    {"input": "012가3456", "reason": "bad_type_code"},
+    {"input": "1234가5678", "reason": "bad_type_code"},
+    {"input": "12카3456", "reason": "unknown_usage_char"},
+    {"input": "12하3456X", "reason": "trailing_garbage"},
+    {"input": "평양12가3456", "reason": "unknown_region"},
+    {"input": "abc", "reason": "not_a_plate"}
+  ],
+  "ocr_fix": [
+    {"input": "I2가34S6", "fixed": "12가3456"},
+    {"input": "l23가O5B7", "fixed": "123가0587"},
+    {"input": "서울3Z바l234", "fixed": "서울32바1234"},
+    {"input": "12가 3456", "fixed": "12가3456"}
+  ],
+  "find_all": [
+    {"input": "IN 2026-12-14 09:12:01 cam1 plate=123가4567 conf=0.98; cam2 plate=서울32바1234", "found": ["123가4567", "서울32바1234"]},
+    {"input": "차량 12가3456 과 98러0001 입차", "found": ["12가3456", "98러0001"]},
+    {"input": "no plates here 12345678", "found": []}
+  ]
+}

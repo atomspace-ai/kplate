@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>KPlate</RootNamespace>
+    <PackageId>KPlate</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>AtomSpace</Authors>
+    <Description>South Korean vehicle licence plate parser/validator and OCR post-processor for LPR pipelines.</Description>
+    <PackageTags>korea;license-plate;lpr;anpr;ocr</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/atomspace-ai/kplate</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/atomspace-ai/kplate</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+</Project>
