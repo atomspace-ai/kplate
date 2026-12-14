@@ -1,18 +1,19 @@
 name: Release
 
-# Publish a GitHub Release with a tag like v0.1.0 (Releases > Draft a new release).
-# This workflow then tests, builds the Python wheel/sdist and the NuGet package,
-# and attaches them to that release.
+# Publish a GitHub Release with a tag like v0.1.1 (Releases > Draft a new release).
+# This workflow then tests and builds the packages, attaches them to the release,
+# and publishes them to PyPI and nuget.org with Trusted Publishing (no stored keys).
 on:
   release:
     types: [published]
 
-permissions:
-  contents: write
-
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG_NAME: ${{ github.event.release.tag_name }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,8 +24,6 @@ jobs:
           dotnet-version: "8.0.x"
 
       - name: Check tag matches package versions
-        env:
-          TAG_NAME: ${{ github.event.release.tag_name }}
         run: |
           TAG="${TAG_NAME#v}"
           grep -q "^version = \"$TAG\"" python/pyproject.toml
@@ -40,11 +39,58 @@ jobs:
       - name: Build packages
         run: |
           pip install build
-          python -m build python --outdir dist
-          dotnet pack dotnet/src/KPlate -c Release -o dist
+          python -m build python --outdir dist/python
+          dotnet pack dotnet/src/KPlate -c Release -o dist/nuget
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/python/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-dist
+          path: dist/nuget/*.nupkg
 
       - name: Attach packages to the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG_NAME: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG_NAME" dist/* --clobber -R "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG_NAME" dist/python/* dist/nuget/*.nupkg --clobber -R "$GITHUB_REPOSITORY"
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/kplate
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  nuget:
+    needs: build
+    # Runs once the repository variable NUGET_USER (your nuget.org user name) is set
+    # and a Trusted Publishing policy exists on nuget.org for this repo + release.yml.
+    if: ${{ vars.NUGET_USER != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-dist
+          path: dist/
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - name: NuGet login (Trusted Publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push to nuget.org
+        run: dotnet nuget push dist/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
