@@ -1,10 +1,11 @@
 name: Release
 
-# Push a tag like v0.1.0 to build the Python wheel/sdist and the NuGet package
-# and publish them as a GitHub Release.
+# Publish a GitHub Release with a tag like v0.1.0 (Releases > Draft a new release).
+# This workflow then tests, builds the Python wheel/sdist and the NuGet package,
+# and attaches them to that release.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -22,8 +23,10 @@ jobs:
           dotnet-version: "8.0.x"
 
       - name: Check tag matches package versions
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
+          TAG="${TAG_NAME#v}"
           grep -q "^version = \"$TAG\"" python/pyproject.toml
           grep -q "<Version>$TAG</Version>" dotnet/src/KPlate/KPlate.csproj
           grep -q "__version__ = \"$TAG\"" python/src/kplate/__init__.py
@@ -40,17 +43,8 @@ jobs:
           python -m build python --outdir dist
           dotnet pack dotnet/src/KPlate -c Release -o dist
 
-      - name: Release notes from CHANGELOG
-        run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          awk -v ver="$TAG" '
-            /^## / { if (found) exit; if (index($0, "## " ver) == 1) { found=1; next } }
-            found { print }
-          ' CHANGELOG.md > notes.md
-          printf '\n---\n**Install (Python)**\n```\npip install https://github.com/%s/releases/download/%s/kplate-%s-py3-none-any.whl\n```\n**Install (C#)**: download `KPlate.%s.nupkg` below and add it to a local NuGet feed.\n' \
-            "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$TAG" "$TAG" >> notes.md
-
-      - name: Create GitHub Release
+      - name: Attach packages to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "kplate $GITHUB_REF_NAME" --notes-file notes.md
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG_NAME" dist/* --clobber -R "$GITHUB_REPOSITORY"
