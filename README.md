@@ -3,6 +3,7 @@
 **한국 차량 번호판 파서 · 검증기 · OCR 후처리 라이브러리** (Python / C#)
 
 [![CI](https://github.com/atomspace-ai/kplate/actions/workflows/ci.yml/badge.svg)](https://github.com/atomspace-ai/kplate/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/kplate.svg)](https://pypi.org/project/kplate/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 번호인식(LPR/ANPR) 시스템을 만들다 보면 OCR 결과 문자열을 검증하는 코드를 매번 새로 짜게 됩니다. `kplate`는 그 부분을 한 번에 해결합니다.
@@ -19,13 +20,10 @@
 ## 설치
 
 ```bash
-# 최신 릴리스
-pip install https://github.com/atomspace-ai/kplate/releases/download/v0.1.0/kplate-0.1.0-py3-none-any.whl
-# 또는 main 브랜치
-pip install "git+https://github.com/atomspace-ai/kplate.git#subdirectory=python"
+pip install kplate
 ```
 
-C#: [Releases](https://github.com/atomspace-ai/kplate/releases)에서 `KPlate.<버전>.nupkg`를 내려받아 로컬 NuGet 피드에 추가하거나, `dotnet/src/KPlate` 프로젝트를 직접 참조하세요 (`netstandard2.0` / `net8.0`, .NET Framework 4.6.1 이상 WinForms에서도 사용 가능). PyPI·NuGet.org 배포는 준비 중입니다.
+C#: [Releases](https://github.com/atomspace-ai/kplate/releases)에서 `KPlate.<버전>.nupkg`를 내려받아 로컬 NuGet 피드에 추가하거나, `dotnet/src/KPlate` 프로젝트를 직접 참조하세요 (`netstandard2.0` / `net8.0`, .NET Framework 4.6.1 이상 WinForms에서도 사용 가능). NuGet.org 배포는 준비 중입니다.
 
 ## Python
 
@@ -105,7 +103,7 @@ kplate를 제품이나 프로젝트에서 쓰고 계시면 [이슈](https://gith
 
 ## English
 
-`kplate` parses and validates South Korean vehicle registration plates and cleans up OCR output for LPR/ANPR pipelines. It ships identical Python and C# implementations, both verified against the shared vectors in `spec/vectors.json`, and has no dependencies.
+`pip install kplate` — `kplate` parses and validates South Korean vehicle registration plates and cleans up OCR output for LPR/ANPR pipelines. It ships identical Python and C# implementations, both verified against the shared vectors in `spec/vectors.json`, and has no dependencies.
 
 ```python
 import kplate
