@@ -75,7 +75,7 @@ namespace KPlate
             RegexOptions.Compiled | RegexOptions.Singleline);
 
         private static readonly Regex FindRe = new Regex(
-            @"(?<![0-9가-힣])(?:(?<region>" + string.Join("|", Regions) + @")\s?)?" +
+            @"(?<![0-9])(?:(?<region>" + string.Join("|", Regions) + @")\s?)?" +
             @"(?<type>[0-9]{2,3})\s?(?<use>[" + PrivateChars + CommercialChars + DeliveryChars + RentalChars +
             @"])\s?(?<serial>[0-9]{4})(?![0-9])",
             RegexOptions.Compiled);

@@ -19,10 +19,13 @@
 ## 설치
 
 ```bash
+# 최신 릴리스
+pip install https://github.com/atomspace-ai/kplate/releases/download/v0.1.0/kplate-0.1.0-py3-none-any.whl
+# 또는 main 브랜치
 pip install "git+https://github.com/atomspace-ai/kplate.git#subdirectory=python"
 ```
 
-C#: `dotnet/src/KPlate` 프로젝트를 참조하세요 (`netstandard2.0` / `net8.0`, .NET Framework 4.6.1 이상 WinForms에서도 사용 가능). NuGet·PyPI 배포는 준비 중입니다.
+C#: [Releases](https://github.com/atomspace-ai/kplate/releases)에서 `KPlate.<버전>.nupkg`를 내려받아 로컬 NuGet 피드에 추가하거나, `dotnet/src/KPlate` 프로젝트를 직접 참조하세요 (`netstandard2.0` / `net8.0`, .NET Framework 4.6.1 이상 WinForms에서도 사용 가능). PyPI·NuGet.org 배포는 준비 중입니다.
 
 ## Python
 
@@ -65,6 +68,11 @@ if (KoreanPlate.TryParse("서울32바1234", out var plate))
     Console.WriteLine(plate!.Region);   // 서울
 ```
 
+## 예제
+
+- [`examples/python/lpr_postprocess.py`](https://github.com/atomspace-ai/kplate/blob/main/examples/python/lpr_postprocess.py): OCR 후보 여러 개 중 신뢰도가 가장 높은 **유효한** 번호판 고르기, 검토 필요 표시
+- [`examples/csharp/LprExample`](https://github.com/atomspace-ai/kplate/blob/main/examples/csharp/LprExample/Program.cs): C# 주차·LPR 파이프라인에서 오인식 거부 사유 기록, 긴급차량(998/999) 자동 통과 처리
+
 ## 반환 값
 
 | 필드 | 예 | 설명 |
@@ -84,6 +92,10 @@ if (KoreanPlate.TryParse("서울32바1234", out var plate))
 ## 범위
 
 지원하지 않는 번호판: 이륜차, 건설기계, 임시운행, 군용. 필요하면 이슈로 알려 주세요.
+
+## 사용 중이신가요?
+
+kplate를 제품이나 프로젝트에서 쓰고 계시면 [이슈](https://github.com/atomspace-ai/kplate/issues)로 알려 주세요. 이 README에 소개하겠습니다.
 
 ## 기여
 

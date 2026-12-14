@@ -64,7 +64,7 @@ _LOOSE_RE = re.compile(
 )
 _ALL_USAGE = PRIVATE_CHARS + COMMERCIAL_CHARS + DELIVERY_CHARS + RENTAL_CHARS
 _FIND_RE = re.compile(
-    r"(?<![0-9가-힣])(?:(?P<region>" + "|".join(REGIONS) + r")\s?)?"
+    r"(?<![0-9])(?:(?P<region>" + "|".join(REGIONS) + r")\s?)?"
     r"(?P<type>\d{2,3})\s?(?P<use>[" + _ALL_USAGE + r"])\s?(?P<serial>\d{4})(?!\d)"
 )
 

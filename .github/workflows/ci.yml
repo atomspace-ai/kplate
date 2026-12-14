@@ -29,6 +29,9 @@ jobs:
       - run: kplate check 123가4567
         env:
           PYTHONUTF8: "1"
+      - run: python ../examples/python/lpr_postprocess.py
+        env:
+          PYTHONUTF8: "1"
 
   dotnet:
     strategy:
@@ -43,3 +46,4 @@ jobs:
           dotnet-version: "8.0.x"
       - run: dotnet build dotnet/src/KPlate -c Release
       - run: dotnet run --project dotnet/tests/KPlate.Tests -c Release
+      - run: dotnet run --project examples/csharp/LprExample -c Release

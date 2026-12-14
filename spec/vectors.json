@@ -1,49 +1,1298 @@
 {
-  "_comment": "Shared test vectors for every kplate implementation (Python, C#). Each implementation must pass all of them.",
-  "valid": [
-    {"input": "12가3456", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"},
-    {"input": "123가4567", "text": "123가4567", "format": "standard", "region": null, "type_code": "123", "usage_char": "가", "serial": "4567", "vehicle_class": "passenger", "usage": "private"},
-    {"input": "  123 가 4567 ", "text": "123가4567", "format": "standard", "region": null, "type_code": "123", "usage_char": "가", "serial": "4567", "vehicle_class": "passenger", "usage": "private"},
-    {"input": "01주0001", "text": "01주0001", "format": "standard", "region": null, "type_code": "01", "usage_char": "주", "serial": "0001", "vehicle_class": "passenger", "usage": "private"},
-    {"input": "75허5678", "text": "75허5678", "format": "standard", "region": null, "type_code": "75", "usage_char": "허", "serial": "5678", "vehicle_class": "van", "usage": "rental"},
-    {"input": "245하1234", "text": "245하1234", "format": "standard", "region": null, "type_code": "245", "usage_char": "하", "serial": "1234", "vehicle_class": "passenger", "usage": "rental"},
-    {"input": "701고1234", "text": "701고1234", "format": "standard", "region": null, "type_code": "701", "usage_char": "고", "serial": "1234", "vehicle_class": "van", "usage": "private"},
-    {"input": "850보1234", "text": "850보1234", "format": "standard", "region": null, "type_code": "850", "usage_char": "보", "serial": "1234", "vehicle_class": "truck", "usage": "private"},
-    {"input": "985도1234", "text": "985도1234", "format": "standard", "region": null, "type_code": "985", "usage_char": "도", "serial": "1234", "vehicle_class": "special", "usage": "private"},
-    {"input": "998구1234", "text": "998구1234", "format": "standard", "region": null, "type_code": "998", "usage_char": "구", "serial": "1234", "vehicle_class": "emergency", "usage": "private"},
-    {"input": "99러1234", "text": "99러1234", "format": "standard", "region": null, "type_code": "99", "usage_char": "러", "serial": "1234", "vehicle_class": "special", "usage": "private"},
-    {"input": "서울32바1234", "text": "서울32바1234", "format": "regional", "region": "서울", "type_code": "32", "usage_char": "바", "serial": "1234", "vehicle_class": "passenger", "usage": "commercial"},
-    {"input": "경기 70 아 1234", "text": "경기70아1234", "format": "regional", "region": "경기", "type_code": "70", "usage_char": "아", "serial": "1234", "vehicle_class": "van", "usage": "commercial"},
-    {"input": "부산90배1234", "text": "부산90배1234", "format": "regional", "region": "부산", "type_code": "90", "usage_char": "배", "serial": "1234", "vehicle_class": "truck", "usage": "delivery"},
-    {"input": "세종85자0101", "text": "세종85자0101", "format": "regional", "region": "세종", "type_code": "85", "usage_char": "자", "serial": "0101", "vehicle_class": "truck", "usage": "commercial"},
-    {"input": "서울12가3456", "text": "서울12가3456", "format": "regional", "region": "서울", "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private", "warnings": ["legacy_regional_private"]},
-    {"input": "32바1234", "text": "32바1234", "format": "standard", "region": null, "type_code": "32", "usage_char": "바", "serial": "1234", "vehicle_class": "passenger", "usage": "commercial", "warnings": ["missing_region"]},
-    {"input": "외교 012-034", "text": "외교012-034", "format": "diplomatic", "region": null, "type_code": "012", "usage_char": "외교", "serial": "034", "vehicle_class": null, "usage": "diplomatic"},
-    {"input": "준외123456", "text": "준외123-456", "format": "diplomatic", "region": null, "type_code": "123", "usage_char": "준외", "serial": "456", "vehicle_class": null, "usage": "diplomatic"},
-    {"input": "１２가３４５６", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"},
-    {"_note": "decomposed Hangul (NFD) input", "input": "12\u1100\u11613456", "text": "12가3456", "format": "standard", "region": null, "type_code": "12", "usage_char": "가", "serial": "3456", "vehicle_class": "passenger", "usage": "private"}
-  ],
-  "invalid": [
-    {"input": "", "reason": "empty"},
-    {"input": "12가345", "reason": "serial_must_be_4_digits"},
-    {"input": "1가3456", "reason": "bad_type_code"},
-    {"input": "00가1234", "reason": "bad_type_code"},
-    {"input": "012가3456", "reason": "bad_type_code"},
-    {"input": "1234가5678", "reason": "bad_type_code"},
-    {"input": "12카3456", "reason": "unknown_usage_char"},
-    {"input": "12하3456X", "reason": "trailing_garbage"},
-    {"input": "평양12가3456", "reason": "unknown_region"},
-    {"input": "abc", "reason": "not_a_plate"}
-  ],
-  "ocr_fix": [
-    {"input": "I2가34S6", "fixed": "12가3456"},
-    {"input": "l23가O5B7", "fixed": "123가0587"},
-    {"input": "서울3Z바l234", "fixed": "서울32바1234"},
-    {"input": "12가 3456", "fixed": "12가3456"}
-  ],
-  "find_all": [
-    {"input": "IN 2026-12-14 09:12:01 cam1 plate=123가4567 conf=0.98; cam2 plate=서울32바1234", "found": ["123가4567", "서울32바1234"]},
-    {"input": "차량 12가3456 과 98러0001 입차", "found": ["12가3456", "98러0001"]},
-    {"input": "no plates here 12345678", "found": []}
-  ]
+ "_comment": "Shared test vectors for every kplate implementation (Python, C#). Each implementation must pass all of them.",
+ "valid": [
+  {
+   "input": "12가3456",
+   "text": "12가3456",
+   "format": "standard",
+   "region": null,
+   "type_code": "12",
+   "usage_char": "가",
+   "serial": "3456",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123가4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "  123 가 4567 ",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "01주0001",
+   "text": "01주0001",
+   "format": "standard",
+   "region": null,
+   "type_code": "01",
+   "usage_char": "주",
+   "serial": "0001",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "75허5678",
+   "text": "75허5678",
+   "format": "standard",
+   "region": null,
+   "type_code": "75",
+   "usage_char": "허",
+   "serial": "5678",
+   "vehicle_class": "van",
+   "usage": "rental"
+  },
+  {
+   "input": "245하1234",
+   "text": "245하1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "245",
+   "usage_char": "하",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "rental"
+  },
+  {
+   "input": "701고1234",
+   "text": "701고1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "701",
+   "usage_char": "고",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "private"
+  },
+  {
+   "input": "850보1234",
+   "text": "850보1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "850",
+   "usage_char": "보",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "private"
+  },
+  {
+   "input": "985도1234",
+   "text": "985도1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "985",
+   "usage_char": "도",
+   "serial": "1234",
+   "vehicle_class": "special",
+   "usage": "private"
+  },
+  {
+   "input": "998구1234",
+   "text": "998구1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "998",
+   "usage_char": "구",
+   "serial": "1234",
+   "vehicle_class": "emergency",
+   "usage": "private"
+  },
+  {
+   "input": "99러1234",
+   "text": "99러1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "99",
+   "usage_char": "러",
+   "serial": "1234",
+   "vehicle_class": "special",
+   "usage": "private"
+  },
+  {
+   "input": "서울32바1234",
+   "text": "서울32바1234",
+   "format": "regional",
+   "region": "서울",
+   "type_code": "32",
+   "usage_char": "바",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "경기 70 아 1234",
+   "text": "경기70아1234",
+   "format": "regional",
+   "region": "경기",
+   "type_code": "70",
+   "usage_char": "아",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "commercial"
+  },
+  {
+   "input": "부산90배1234",
+   "text": "부산90배1234",
+   "format": "regional",
+   "region": "부산",
+   "type_code": "90",
+   "usage_char": "배",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "delivery"
+  },
+  {
+   "input": "세종85자0101",
+   "text": "세종85자0101",
+   "format": "regional",
+   "region": "세종",
+   "type_code": "85",
+   "usage_char": "자",
+   "serial": "0101",
+   "vehicle_class": "truck",
+   "usage": "commercial"
+  },
+  {
+   "input": "서울12가3456",
+   "text": "서울12가3456",
+   "format": "regional",
+   "region": "서울",
+   "type_code": "12",
+   "usage_char": "가",
+   "serial": "3456",
+   "vehicle_class": "passenger",
+   "usage": "private",
+   "warnings": [
+    "legacy_regional_private"
+   ]
+  },
+  {
+   "input": "32바1234",
+   "text": "32바1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "32",
+   "usage_char": "바",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial",
+   "warnings": [
+    "missing_region"
+   ]
+  },
+  {
+   "input": "외교 012-034",
+   "text": "외교012-034",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "012",
+   "usage_char": "외교",
+   "serial": "034",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "준외123456",
+   "text": "준외123-456",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "준외",
+   "serial": "456",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "１２가３４５６",
+   "text": "12가3456",
+   "format": "standard",
+   "region": null,
+   "type_code": "12",
+   "usage_char": "가",
+   "serial": "3456",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "_note": "decomposed Hangul (NFD) input",
+   "input": "12가3456",
+   "text": "12가3456",
+   "format": "standard",
+   "region": null,
+   "type_code": "12",
+   "usage_char": "가",
+   "serial": "3456",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "69가1234",
+   "text": "69가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "69",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "70가1234",
+   "text": "70가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "70",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "private"
+  },
+  {
+   "input": "79가1234",
+   "text": "79가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "79",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "private"
+  },
+  {
+   "input": "80가1234",
+   "text": "80가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "80",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "private"
+  },
+  {
+   "input": "97가1234",
+   "text": "97가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "97",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "private"
+  },
+  {
+   "input": "98가1234",
+   "text": "98가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "98",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "special",
+   "usage": "private"
+  },
+  {
+   "input": "100가1234",
+   "text": "100가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "100",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "699가1234",
+   "text": "699가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "699",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "700가1234",
+   "text": "700가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "700",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "private"
+  },
+  {
+   "input": "799가1234",
+   "text": "799가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "799",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "van",
+   "usage": "private"
+  },
+  {
+   "input": "800가1234",
+   "text": "800가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "800",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "private"
+  },
+  {
+   "input": "979가1234",
+   "text": "979가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "979",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "truck",
+   "usage": "private"
+  },
+  {
+   "input": "980가1234",
+   "text": "980가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "980",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "special",
+   "usage": "private"
+  },
+  {
+   "input": "997가1234",
+   "text": "997가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "997",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "special",
+   "usage": "private"
+  },
+  {
+   "input": "999가1234",
+   "text": "999가1234",
+   "format": "standard",
+   "region": null,
+   "type_code": "999",
+   "usage_char": "가",
+   "serial": "1234",
+   "vehicle_class": "emergency",
+   "usage": "private"
+  },
+  {
+   "input": "123가4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123나4567",
+   "text": "123나4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "나",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123다4567",
+   "text": "123다4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "다",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123라4567",
+   "text": "123라4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "라",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123마4567",
+   "text": "123마4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "마",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123거4567",
+   "text": "123거4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "거",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123너4567",
+   "text": "123너4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "너",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123더4567",
+   "text": "123더4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "더",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123러4567",
+   "text": "123러4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "러",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123머4567",
+   "text": "123머4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "머",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123버4567",
+   "text": "123버4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "버",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123서4567",
+   "text": "123서4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "서",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123어4567",
+   "text": "123어4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "어",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123저4567",
+   "text": "123저4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "저",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123고4567",
+   "text": "123고4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "고",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123노4567",
+   "text": "123노4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "노",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123도4567",
+   "text": "123도4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "도",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123로4567",
+   "text": "123로4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "로",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123모4567",
+   "text": "123모4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "모",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123보4567",
+   "text": "123보4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "보",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123소4567",
+   "text": "123소4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "소",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123오4567",
+   "text": "123오4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "오",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123조4567",
+   "text": "123조4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "조",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123구4567",
+   "text": "123구4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "구",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123누4567",
+   "text": "123누4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "누",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123두4567",
+   "text": "123두4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "두",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123루4567",
+   "text": "123루4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "루",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123무4567",
+   "text": "123무4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "무",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123부4567",
+   "text": "123부4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "부",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123수4567",
+   "text": "123수4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "수",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123우4567",
+   "text": "123우4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "우",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123주4567",
+   "text": "123주4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "주",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "서울30사1234",
+   "text": "서울30사1234",
+   "format": "regional",
+   "region": "서울",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "부산30사1234",
+   "text": "부산30사1234",
+   "format": "regional",
+   "region": "부산",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "대구30사1234",
+   "text": "대구30사1234",
+   "format": "regional",
+   "region": "대구",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "인천30사1234",
+   "text": "인천30사1234",
+   "format": "regional",
+   "region": "인천",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "광주30사1234",
+   "text": "광주30사1234",
+   "format": "regional",
+   "region": "광주",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "대전30사1234",
+   "text": "대전30사1234",
+   "format": "regional",
+   "region": "대전",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "울산30사1234",
+   "text": "울산30사1234",
+   "format": "regional",
+   "region": "울산",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "세종30사1234",
+   "text": "세종30사1234",
+   "format": "regional",
+   "region": "세종",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "경기30사1234",
+   "text": "경기30사1234",
+   "format": "regional",
+   "region": "경기",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "강원30사1234",
+   "text": "강원30사1234",
+   "format": "regional",
+   "region": "강원",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "충북30사1234",
+   "text": "충북30사1234",
+   "format": "regional",
+   "region": "충북",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "충남30사1234",
+   "text": "충남30사1234",
+   "format": "regional",
+   "region": "충남",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "전북30사1234",
+   "text": "전북30사1234",
+   "format": "regional",
+   "region": "전북",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "전남30사1234",
+   "text": "전남30사1234",
+   "format": "regional",
+   "region": "전남",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "경북30사1234",
+   "text": "경북30사1234",
+   "format": "regional",
+   "region": "경북",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "경남30사1234",
+   "text": "경남30사1234",
+   "format": "regional",
+   "region": "경남",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "제주30사1234",
+   "text": "제주30사1234",
+   "format": "regional",
+   "region": "제주",
+   "type_code": "30",
+   "usage_char": "사",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "commercial"
+  },
+  {
+   "input": "인천80바0001",
+   "text": "인천80바0001",
+   "format": "regional",
+   "region": "인천",
+   "type_code": "80",
+   "usage_char": "바",
+   "serial": "0001",
+   "vehicle_class": "truck",
+   "usage": "commercial"
+  },
+  {
+   "input": "인천80아0001",
+   "text": "인천80아0001",
+   "format": "regional",
+   "region": "인천",
+   "type_code": "80",
+   "usage_char": "아",
+   "serial": "0001",
+   "vehicle_class": "truck",
+   "usage": "commercial"
+  },
+  {
+   "input": "인천80자0001",
+   "text": "인천80자0001",
+   "format": "regional",
+   "region": "인천",
+   "type_code": "80",
+   "usage_char": "자",
+   "serial": "0001",
+   "vehicle_class": "truck",
+   "usage": "commercial"
+  },
+  {
+   "input": "인천80배0001",
+   "text": "인천80배0001",
+   "format": "regional",
+   "region": "인천",
+   "type_code": "80",
+   "usage_char": "배",
+   "serial": "0001",
+   "vehicle_class": "truck",
+   "usage": "delivery"
+  },
+  {
+   "input": "123하4567",
+   "text": "123하4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "하",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "rental"
+  },
+  {
+   "input": "123허4567",
+   "text": "123허4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "허",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "rental"
+  },
+  {
+   "input": "123호4567",
+   "text": "123호4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "호",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "rental"
+  },
+  {
+   "input": "제주31허1234",
+   "text": "제주31허1234",
+   "format": "regional",
+   "region": "제주",
+   "type_code": "31",
+   "usage_char": "허",
+   "serial": "1234",
+   "vehicle_class": "passenger",
+   "usage": "rental"
+  },
+  {
+   "input": "영사 101-202",
+   "text": "영사101-202",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "101",
+   "usage_char": "영사",
+   "serial": "202",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "준영 101-202",
+   "text": "준영101-202",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "101",
+   "usage_char": "준영",
+   "serial": "202",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "국기 101-202",
+   "text": "국기101-202",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "101",
+   "usage_char": "국기",
+   "serial": "202",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "협정 101-202",
+   "text": "협정101-202",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "101",
+   "usage_char": "협정",
+   "serial": "202",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "대표 101-202",
+   "text": "대표101-202",
+   "format": "diplomatic",
+   "region": null,
+   "type_code": "101",
+   "usage_char": "대표",
+   "serial": "202",
+   "vehicle_class": null,
+   "usage": "diplomatic"
+  },
+  {
+   "input": "123가-4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123가4567\n",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123·가·4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "\t123 가 4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  },
+  {
+   "input": "123가4567",
+   "text": "123가4567",
+   "format": "standard",
+   "region": null,
+   "type_code": "123",
+   "usage_char": "가",
+   "serial": "4567",
+   "vehicle_class": "passenger",
+   "usage": "private"
+  }
+ ],
+ "invalid": [
+  {
+   "input": "",
+   "reason": "empty"
+  },
+  {
+   "input": "12가345",
+   "reason": "serial_must_be_4_digits"
+  },
+  {
+   "input": "1가3456",
+   "reason": "bad_type_code"
+  },
+  {
+   "input": "00가1234",
+   "reason": "bad_type_code"
+  },
+  {
+   "input": "012가3456",
+   "reason": "bad_type_code"
+  },
+  {
+   "input": "1234가5678",
+   "reason": "bad_type_code"
+  },
+  {
+   "input": "12카3456",
+   "reason": "unknown_usage_char"
+  },
+  {
+   "input": "12하3456X",
+   "reason": "trailing_garbage"
+  },
+  {
+   "input": "평양12가3456",
+   "reason": "unknown_region"
+  },
+  {
+   "input": "abc",
+   "reason": "not_a_plate"
+  },
+  {
+   "input": "12가34567",
+   "reason": "serial_must_be_4_digits"
+  },
+  {
+   "input": "가1234",
+   "reason": "not_a_plate"
+  },
+  {
+   "input": "서울가1234",
+   "reason": "not_a_plate"
+  },
+  {
+   "input": "123가4567가",
+   "reason": "trailing_garbage"
+  },
+  {
+   "input": "123가",
+   "reason": "serial_must_be_4_digits"
+  },
+  {
+   "input": "   ",
+   "reason": "empty"
+  },
+  {
+   "input": "123가4567 (conf 0.91)",
+   "reason": "trailing_garbage"
+  }
+ ],
+ "ocr_fix": [
+  {
+   "input": "I2가34S6",
+   "fixed": "12가3456"
+  },
+  {
+   "input": "l23가O5B7",
+   "fixed": "123가0587"
+  },
+  {
+   "input": "서울3Z바l234",
+   "fixed": "서울32바1234"
+  },
+  {
+   "input": "12가 3456",
+   "fixed": "12가3456"
+  },
+  {
+   "input": "１２가３４５Ｏ",
+   "fixed": "12가3450"
+  },
+  {
+   "input": "123가-4S67",
+   "fixed": "123가4567"
+  },
+  {
+   "input": "B5바1234",
+   "fixed": "85바1234"
+  },
+  {
+   "input": "G9가ZZ34",
+   "fixed": "69가2234"
+  },
+  {
+   "input": "7O1고1T34",
+   "fixed": "701고1734"
+  },
+  {
+   "input": "부산 9O 배 l234",
+   "fixed": "부산90배1234"
+  }
+ ],
+ "find_all": [
+  {
+   "input": "IN 2026-12-14 09:12:01 cam1 plate=123가4567 conf=0.98; cam2 plate=서울32바1234",
+   "found": [
+    "123가4567",
+    "서울32바1234"
+   ]
+  },
+  {
+   "input": "차량 12가3456 과 98러0001 입차",
+   "found": [
+    "12가3456",
+    "98러0001"
+   ]
+  },
+  {
+   "input": "no plates here 12345678",
+   "found": []
+  },
+  {
+   "input": "차량번호123가4567입차",
+   "found": [
+    "123가4567"
+   ]
+  },
+  {
+   "input": "[출차] 서울 32 바 1234 / [입차] 123 가 4567",
+   "found": [
+    "서울32바1234",
+    "123가4567"
+   ]
+  },
+  {
+   "input": "1234가5678",
+   "found": []
+  },
+  {
+   "input": "12가34567",
+   "found": []
+  }
+ ]
 }
