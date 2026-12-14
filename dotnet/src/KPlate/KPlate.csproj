@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>KPlate</RootNamespace>
     <PackageId>KPlate</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>AtomSpace</Authors>
     <Description>South Korean vehicle licence plate parser/validator and OCR post-processor for LPR pipelines.</Description>
     <PackageTags>korea;license-plate;lpr;anpr;ocr</PackageTags>

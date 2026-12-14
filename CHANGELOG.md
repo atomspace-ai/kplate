@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-14
+
+- First release published to PyPI (`pip install kplate`) via Trusted Publishing; nuget.org publishing prepared in the release workflow.
+- No library behaviour changes.
+
 ## 0.1.0 — 2026-12-14
 
 - Initial release: Python package `kplate` and C# library `KPlate`.

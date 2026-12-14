@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kplate"
-version = "0.1.0"
+version = "0.1.1"
 description = "South Korean vehicle licence plate parser/validator and OCR post-processor for LPR pipelines"
 readme = "README.md"
 license = "MIT"
